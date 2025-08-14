@@ -1,18 +1,27 @@
-/* REXO v2: tuned for cross-device consistency */
+/* حمل خط عربي موحد */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+/* REXO للّاتيني فقط */
 @font-face{
   font-family:'REXO';
   src: url('REXO.woff2') format('woff2'),
        url('REXO.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+  /* نحدد نطاق يقتصر على اللاتيني والرموز */
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+                 U+2000-206F, U+2070-209F, U+20A0-20CF, U+2100-214F, U+2190-21FF;
 }
 
-/* Prevent fake bold/italic that may distort Arabic on some devices */
+/* منع البولد/المائل المصطنع */
 *{ font-synthesis: none; }
 
-/* Apply REXO globally; !important helps override theme fonts if needed */
-html, body, h1, h2, h3, h4, h5, h6, p, a, button, input, textarea{
-  font-family: 'REXO', 'Tahoma', 'Arial', sans-serif !important;
+/* نحمّل كلا الخطين ونضمن أن العربي من Tajawal واللاتيني من REXO */
+html, body{
+  font-family: 'REXO', 'Tajawal', sans-serif !important;
   font-weight: 400;
 }
+
+/* لو فيه عناوين تتبدل أوزانها */
+h1, h2, h3{ font-weight:700; }
